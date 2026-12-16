@@ -343,6 +343,10 @@ function addStudent() {
     let studentName = document.getElementById("name").value;
     let rollNo = document.getElementById("rollno").value;
     let mobileNo = document.getElementById("mobile").value;
+    if (studentName === "" || rollNo === "" || mobileNo === "") {
+    alert("Please fill all fields!");
+    return;
+}
 
 
     // Store student details in an object
@@ -375,25 +379,28 @@ students.push(student);
     let actionCell = newRow.insertCell(3);
 
     // Create Delete button
-    let deleteButton = document.createElement("button");
+    
+// Create Action cell
+let actionCell = newRow.insertCell(3);
 
-    // Set button text
-    deleteButton.textContent = "Delete";
+// Create Delete button
+let deleteButton = document.createElement("button");
 
-    // Add Bootstrap styling
-    deleteButton.className = "btn btn-danger btn-sm";
+deleteButton.innerHTML = '<i class="bi bi-trash"></i> Delete';
 
-    // Add button inside Action cell
-    actionCell.appendChild(deleteButton);
+deleteButton.className = "btn btn-danger btn-sm";
 
-   // Delete student from array and localStorage
+// Add button inside table
+actionCell.appendChild(deleteButton);
+
+// Delete student
 deleteButton.addEventListener("click", function() {
+
     students.splice(students.indexOf(student), 1);
 
-    
     newRow.remove();
-}); 
 
+});
 
 }
 
